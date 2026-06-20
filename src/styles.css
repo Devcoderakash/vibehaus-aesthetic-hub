@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
 
@@ -30,10 +30,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
 
   --font-display: "Bebas Neue", "Anton", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-handwritten: "Caveat", cursive;
 }
 
 :root {
@@ -46,15 +48,16 @@
   --card-foreground: oklch(0.18 0.005 50);
   --popover: oklch(0.948 0.013 75);
   --popover-foreground: oklch(0.18 0.005 50);
-  --primary: oklch(0.18 0.005 50);              /* dark for buttons */
+  --primary: oklch(0.18 0.005 50);
   --primary-foreground: oklch(0.948 0.013 75);
   --secondary: oklch(0.83 0.04 40);             /* #E2C5B5 */
   --secondary-foreground: oklch(0.18 0.005 50);
   --muted: oklch(0.92 0.015 75);
   --muted-foreground: oklch(0.45 0.02 50);
-  --accent: oklch(0.52 0.04 45);                /* #8A6A58 */
+  --accent: oklch(0.52 0.04 45);                /* #8A6A58 terracotta */
   --accent-foreground: oklch(0.948 0.013 75);
-  --highlight: oklch(0.79 0.05 20);             /* #D9A5A5 */
+  --highlight: oklch(0.79 0.05 20);             /* #D9A5A5 blush */
+  --whatsapp: oklch(0.68 0.18 142);             /* WhatsApp green */
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.85 0.02 60 / 50%);
@@ -64,8 +67,9 @@
   /* Premium tokens */
   --shadow-soft: 0 1px 2px oklch(0.18 0.005 50 / 0.04), 0 10px 40px -10px oklch(0.18 0.005 50 / 0.12);
   --shadow-card: 0 20px 60px -20px oklch(0.18 0.005 50 / 0.18);
+  --shadow-polaroid: 0 20px 60px -10px oklch(0.18 0.005 50 / 0.25);
   --gradient-warm: linear-gradient(135deg, oklch(0.948 0.013 75) 0%, oklch(0.83 0.04 40 / 0.4) 100%);
-  --gradient-dark-overlay: linear-gradient(180deg, transparent 40%, oklch(0.18 0.005 50 / 0.7) 100%);
+  --gradient-dark-overlay: linear-gradient(180deg, transparent 40%, oklch(0.18 0.005 50 / 0.75) 100%);
 }
 
 .dark {
@@ -94,8 +98,11 @@
 @utility font-serif {
   font-family: var(--font-serif);
 }
+@utility font-handwritten {
+  font-family: var(--font-handwritten);
+}
 
-/* Grain texture overlay */
+/* ── Grain texture overlay ─────────────────────────────────────────────── */
 @utility grain {
   position: relative;
   &::after {
@@ -103,24 +110,106 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.05;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
+/* ── Marquee ───────────────────────────────────────────────────────────── */
 @utility marquee {
   animation: marquee 40s linear infinite;
 }
 @keyframes marquee {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to   { transform: translateX(-50%); }
 }
 
+/* ── Fade up ───────────────────────────────────────────────────────────── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 @utility fade-up {
   animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Save heart pop ────────────────────────────────────────────────────── */
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.5); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1.1); }
+}
+@utility heart-pop {
+  animation: heart-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Shimmer loading ───────────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+@utility shimmer {
+  background: linear-gradient(90deg, var(--color-muted) 25%, var(--color-secondary) 50%, var(--color-muted) 75%);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ── Masonry grid ──────────────────────────────────────────────────────── */
+@utility masonry {
+  columns: 2;
+  column-gap: 1rem;
+  & > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+}
+@utility masonry-3 {
+  columns: 3;
+  column-gap: 1.25rem;
+  & > * {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* ── Torn paper edge ───────────────────────────────────────────────────── */
+@utility torn-top {
+  clip-path: polygon(
+    0% 8px, 2% 0px, 4% 10px, 6% 4px, 8% 12px, 10% 3px,
+    12% 10px, 14% 2px, 16% 9px, 18% 1px, 20% 11px, 22% 5px,
+    24% 13px, 26% 3px, 28% 10px, 30% 0px, 32% 8px, 34% 2px,
+    36% 12px, 38% 4px, 40% 9px, 42% 1px, 44% 11px, 46% 6px,
+    48% 14px, 50% 2px, 52% 10px, 54% 0px, 56% 9px, 58% 3px,
+    60% 12px, 62% 5px, 64% 10px, 66% 1px, 68% 11px, 70% 4px,
+    72% 13px, 74% 2px, 76% 9px, 78% 0px, 80% 11px, 82% 5px,
+    84% 12px, 86% 3px, 88% 10px, 90% 1px, 92% 9px, 94% 4px,
+    96% 13px, 98% 2px, 100% 8px,
+    100% 100%, 0% 100%
+  );
+}
+
+/* ── Floating animation ────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@utility float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── WhatsApp button pulse ─────────────────────────────────────────────── */
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.18 142 / 0.4); }
+  70%       { box-shadow: 0 0 0 12px oklch(0.68 0.18 142 / 0); }
+}
+@utility wa-pulse {
+  animation: wa-pulse 2s ease-out infinite;
+}
+
+/* ── Step number glow ──────────────────────────────────────────────────── */
+@keyframes step-glow {
+  from { text-shadow: 0 0 0 transparent; }
+  to   { text-shadow: 0 0 30px oklch(0.52 0.04 45 / 0.3); }
 }

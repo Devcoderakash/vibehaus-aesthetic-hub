@@ -1,5 +1,5 @@
-import beforeImg from "@/assets/Desk Setups6.jpeg";
-import afterImg from "@/assets/Desk Setups2.jpg";
+import beforeImg from "@/assets/Desk-Setups6.jpeg";
+import afterImg from "@/assets/Desk-Setups2.jpg";
 // ─── WHATSAPP CONFIG ────────────────────────────────────────────────────────
 export const WHATSAPP_NUMBER = "917067558299"; // ← updated number
 export const whatsappLink = (msg: string) =>

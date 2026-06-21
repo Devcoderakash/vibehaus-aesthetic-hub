@@ -4,5 +4,8 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
-  nitro: true
+  nitro: {
+    preset: "cloudflare-pages",
+    compatibilityDate: "2026-06-20"
+  }
 });

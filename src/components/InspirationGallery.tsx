@@ -11,7 +11,7 @@ import {
 import { whatsappLink } from "@/lib/data";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
-type Category = "All" | "Desk Setups" | "DIY Projects" | "Smart Decor" | "Wall Decor";
+type Category = "All" | "Desk-Setups" | "DIY-Projects" | "Smart Decor" | "Wall-Decor" | "Furniture";
 
 interface Product {
   id: string;
@@ -24,90 +24,115 @@ interface Product {
 
 // ─── Proper Names & Descriptions Mapping ─────────────────────────────────────
 const PRODUCT_INFO: Record<string, { title: string; description: string; aspect: "tall" | "medium" | "square" }> = {
-  "Desk Setups2": {
+  "Desk-Setups2": {
     title: "Minimal Study Setup",
     description: "A clean, distraction-free study desk with zero clutter — crafted for deep focus sessions and aesthetic desk goals. Perfect for students and remote workers.",
     aspect: "tall",
   },
-  "Desk Setups3": {
+  "Desk-Setups3": {
     title: "Aesthetic Student Workspace",
     description: "Curated student workspace blending function with Pinterest-worthy aesthetics — books, plants, warm lighting, and stationery, all in harmony.",
     aspect: "medium",
   },
-  "Desk Setups4": {
+  "Desk-Setups4": {
     title: "Productivity Corner Setup",
     description: "An optimised productivity corner designed for focus and flow — monitor-ready with smart organisation and cable management built in.",
     aspect: "tall",
   },
-  "Desk Setups5": {
+  "Desk-Setups5": {
     title: "Modern Monitor Riser Setup",
     description: "Elevated workspace using a sleek monitor riser — maximises desk real-estate while creating a premium, polished look that photographs beautifully.",
     aspect: "medium",
   },
-  "Desk Setups6": {
+  "Desk-Setups6": {
     title: "Clean Minimal Desk Setup",
     description: "The definition of less-is-more — a spotless minimal desk with curated accessories, perfect cable management, and an editorial-quality finish.",
     aspect: "tall",
   },
-  "DIY Projects1": {
+  "Desk-Setups7": {
+    title: "Modern Ambient Desk Setup",
+    description: "A breathtaking modern desk setup featuring ambient lighting and clean aesthetics. Perfect for productivity, streaming, or creative work.",
+    aspect: "medium",
+  },
+  "Desk-Setups8": {
+    title: "New Desk Setup",
+    description: "Our newest desk setup addition. Reach out on WhatsApp for details and customization options.",
+    aspect: "medium",
+  },
+  "DIY-Projects1": {
     title: "Basketball Hoop Dustbin",
     description: "A playful DIY basketball hoop trash can — turns throwing rubbish into a sport. Functional, fun, and a total conversation piece for gaming rooms and dorms.",
     aspect: "medium",
   },
-  "Mirror Decor1": {
+  "Mirror-Decor1": {
     title: "Apple Music Smart Mirror",
     description: "A futuristic smart mirror displaying your Apple Music playback — where technology meets interior design in the most aesthetic way possible. Fully customizable.",
     aspect: "tall",
   },
-  "Mirror Decor2": {
+  "Mirror-Decor2": {
     title: "Playing Card Mirror",
     description: "A creative mirror crafted from playing cards — a bold, artistic wall statement that doubles as a decor masterpiece and conversation starter.",
     aspect: "medium",
   },
-  "Wall Decor1": {
+  "Mirror-Decor3": {
+    title: "Aesthetic Smart Mirror",
+    description: "A new custom mirror piece to elevate your space. Reach out on WhatsApp for details and customization options.",
+    aspect: "tall",
+  },
+  "Wall-Decor1": {
     title: "Rustic Zig-Zag Floating Shelf",
     description: "Rustic zig-zag floating wooden shelf — a geometric wall statement that adds natural warmth and three-dimensional depth to any room.",
     aspect: "tall",
   },
-  "Wall Decor2": {
+  "Wall-Decor2": {
     title: "Coke Can Wall Gun Art",
     description: "Upcycled Coke cans arranged into a wall gun silhouette — a bold, edgy pop-art statement for the creative and daring decorator.",
     aspect: "medium",
   },
-  "Wall Decor3": {
+  "Wall-Decor3": {
     title: "LED Toy Car Display Wheel",
     description: "A circular LED-backlit toy car display shelf — showcase your collection with dramatic lighting and a modern collector's aesthetic.",
     aspect: "tall",
   },
-  "Wall Decor4": {
+  "Wall-Decor4": {
     title: "Denim Pocket Organizer Frame",
     description: "Upcycled denim pockets repurposed into a wall organiser frame — sustainable, stylish, and brilliantly functional for stationery and essentials.",
     aspect: "medium",
   },
-  "Wall Decor5": {
+  "Wall-Decor5": {
     title: "Coke Can Heart Wall Art",
     description: "Coke cans arranged into a heart shape — a vibrant, pop-art inspired wall installation that turns an everyday object into a stunning art piece.",
     aspect: "medium",
   },
-  "Wall Decor6": {
+  "Wall-Decor6": {
     title: "Toy Car Mirror Frame",
     description: "A one-of-a-kind mirror framed with toy cars — merging childhood nostalgia with contemporary interior design. A true collector's mirror.",
     aspect: "tall",
   },
-  "Wall Decor7": {
+  "Wall-Decor7": {
     title: "Beach Vibes Direction Board",
     description: "A hand-crafted direction signpost pointing to your favourite beach destinations — brings instant coastal vibes into any bedroom or living space.",
     aspect: "medium",
   },
-  "Wall Decor8": {
+  "Wall-Decor8": {
     title: "Honeycomb Hexagon Shelf",
     description: "Elegant honeycomb hexagon wooden shelves perfect for trailing plants, figurines, and collectibles — a Pinterest favourite for very good reason.",
     aspect: "tall",
   },
-  "Wall Decor9": {
+  "Wall-Decor9": {
     title: "Premium Denim Key Holder",
     description: "A premium denim-accented wall key holder — where everyday organisation meets street-style aesthetic. Never lose your keys in style.",
     aspect: "medium",
+  },
+  "Wall-Decor11": {
+    title: "Aesthetic Pegboard Organizer",
+    description: "A sleek black pegboard wall organizer that perfectly blends functionality and modern aesthetic. Perfect for keeping your desk essentials and accessories beautifully displayed.",
+    aspect: "tall",
+  },
+  "Furniture1": {
+    title: "Minimalist 5-Drawer Dresser",
+    description: "A sleek, white 5-drawer dresser offering ample storage with clean lines and modern silver hardware. Perfect for a clean, minimalist aesthetic.",
+    aspect: "tall",
   }
 };
 
@@ -125,14 +150,16 @@ const getProductsFromAssets = (): Product[] => {
     
     let category: Category | null = null;
     
-    if (nameWithoutExt.startsWith("Desk Setups")) {
-      category = "Desk Setups";
-    } else if (nameWithoutExt.startsWith("DIY Projects")) {
-      category = "DIY Projects";
-    } else if (nameWithoutExt.startsWith("Mirror Decor")) {
+    if (nameWithoutExt.startsWith("Desk-Setups")) {
+      category = "Desk-Setups";
+    } else if (nameWithoutExt.startsWith("DIY-Projects")) {
+      category = "DIY-Projects";
+    } else if (nameWithoutExt.startsWith("Mirror-Decor")) {
       category = "Smart Decor";
-    } else if (nameWithoutExt.startsWith("Wall Decor")) {
-      category = "Wall Decor";
+    } else if (nameWithoutExt.startsWith("Wall-Decor")) {
+      category = "Wall-Decor";
+    } else if (nameWithoutExt.startsWith("Furniture")) {
+      category = "Furniture";
     }
     
     if (category) {
@@ -157,15 +184,16 @@ const getProductsFromAssets = (): Product[] => {
   return products.sort((a, b) => a.title.localeCompare(b.title));
 };
 
-const FILTERS: Category[] = ["All", "Desk Setups", "DIY Projects", "Smart Decor", "Wall Decor"];
+const FILTERS: Category[] = ["All", "Desk-Setups", "DIY-Projects", "Smart Decor", "Wall-Decor", "Furniture"];
 
 // ─── Category accent colors ───────────────────────────────────────────────────
 const CAT_COLORS: Record<Category, string> = {
   "All":           "oklch(0.45 0.04 45)",
-  "Desk Setups":   "oklch(0.48 0.12 260)",
-  "DIY Projects":  "oklch(0.48 0.14 32)",
+  "Desk-Setups":   "oklch(0.48 0.12 260)",
+  "DIY-Projects":  "oklch(0.48 0.14 32)",
   "Smart Decor":   "oklch(0.42 0.16 290)",
-  "Wall Decor":    "oklch(0.45 0.14 142)",
+  "Wall-Decor":    "oklch(0.45 0.14 142)",
+  "Furniture":     "oklch(0.45 0.05 200)",
 };
 
 // ─── Main Gallery Component ───────────────────────────────────────────────────
@@ -231,7 +259,7 @@ export function VibeHausInspirationGallery() {
                     : "border-foreground/20 text-foreground/60 hover:border-foreground/50 hover:text-foreground bg-white/70"
                 }`}
               >
-                {f}
+                {f.replace("-", " ")}
               </motion.button>
             ))}
           </div>
@@ -334,7 +362,7 @@ function ProductCard({
               color: accentColor,
             }}
           >
-            {product.category}
+            {product.category.replace("-", " ")}
           </span>
           <button
             aria-label={isSaved ? "Unsave" : "Save"}

@@ -59,6 +59,16 @@ const PRODUCT_INFO: Record<string, { title: string; description: string; aspect:
     description: "Our newest desk setup addition. Reach out on WhatsApp for details and customization options.",
     aspect: "medium",
   },
+  "Desk-Setups9": {
+    title: "Dark LED Gaming Desk Setup",
+    description: "A moody, dark-themed gaming workspace with warm LED strip lighting running beneath floating shelves and along the desk edge — paired with a tall illuminated bookshelf for collectors. Dramatic, functional, and undeniably cool.",
+    aspect: "tall",
+  },
+  "Desk-Setups10": {
+    title: "Biophilic Dual-Monitor Workspace",
+    description: "A stunning nature-meets-productivity setup — butcher block desk, vertical wood slat wall panel, trailing plants, and a dual-monitor rig bathed in warm ambient light. The perfect blend of natural warmth and modern workspace performance.",
+    aspect: "tall",
+  },
   "DIY-Projects1": {
     title: "Basketball Hoop Dustbin",
     description: "A playful DIY basketball hoop trash can — turns throwing rubbish into a sport. Functional, fun, and a total conversation piece for gaming rooms and dorms.",
@@ -132,6 +142,16 @@ const PRODUCT_INFO: Record<string, { title: string; description: string; aspect:
   "Furniture1": {
     title: "Minimalist 5-Drawer Dresser",
     description: "A sleek, white 5-drawer dresser offering ample storage with clean lines and modern silver hardware. Perfect for a clean, minimalist aesthetic.",
+    aspect: "tall",
+  },
+  "Furniture2": {
+    title: "Modular Wall Shelf System",
+    description: "A bold geometric wall-mounted shelving system in matte grey — asymmetric compartments display books, art objects, and collectibles with editorial precision. The ultimate statement piece for living rooms and studies.",
+    aspect: "tall",
+  },
+  "Furniture3": {
+    title: "LED Collector's Entertainment Wall",
+    description: "A full floor-to-ceiling entertainment wall unit in weathered grey wood — flanking a flat-screen TV with warm LED-lit open shelves showcasing Funko Pops, action figures, and framed art. The dream setup for collectors and pop-culture enthusiasts.",
     aspect: "tall",
   }
 };

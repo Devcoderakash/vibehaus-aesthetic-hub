@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { VibeHausInspirationGallery } from "@/components/InspirationGallery";
-import { BEFORE_AFTER } from "@/lib/data";
+import { BEFORE_AFTER, whatsappLink } from "@/lib/data";
+import { MessageCircle, Pin, Palette, Truck } from "lucide-react";
 
 export function HomePage() {
   return (
@@ -11,6 +12,7 @@ export function HomePage() {
       <Header />
       <Hero />
       <VibeHausInspirationGallery />
+      <PinterestCTA />
       <BeforeAfter />
       <Footer />
     </div>
@@ -151,5 +153,160 @@ function BeforeAfterItem({ item }: { item: typeof BEFORE_AFTER[0] }) {
         </div>
       </div>
     </div>
+  );
+}
+
+// ─── Pinterest / Custom Order CTA ────────────────────────────────────────────
+function PinterestCTA() {
+  const waMsg = `Hi VIBEHAUS! 👋\n\nI have a Pinterest aesthetic / custom design idea I'd love to bring to life.\n\nCan you help me build it? 🎨`;
+  const waHref = whatsappLink(waMsg);
+
+  const steps = [
+    {
+      icon: Pin,
+      label: "Share Your Vision",
+      desc: "Drop your Pinterest board, a screenshot, or just describe your dream setup.",
+      color: "oklch(0.62 0.22 355)",
+    },
+    {
+      icon: Palette,
+      label: "We Design & Build",
+      desc: "Our team crafts it from scratch — custom dimensions, colours, and materials.",
+      color: "oklch(0.62 0.20 290)",
+    },
+    {
+      icon: Truck,
+      label: "Delivered To You",
+      desc: "Your made-to-order piece arrives ready to transform your space instantly.",
+      color: "oklch(0.62 0.18 142)",
+    },
+  ];
+
+  return (
+    <section className="relative overflow-hidden py-28 md:py-40">
+      {/* Animated gradient background */}
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(135deg, oklch(0.13 0.012 50) 0%, oklch(0.16 0.025 290) 45%, oklch(0.13 0.012 50) 100%)",
+        }}
+      />
+      {/* Decorative blobs */}
+      <div
+        className="pointer-events-none absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-20 blur-[120px]"
+        style={{ background: "oklch(0.62 0.22 355)" }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full opacity-15 blur-[100px]"
+        style={{ background: "oklch(0.62 0.20 290)" }}
+      />
+
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 text-center">
+        {/* Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-[10px] md:text-xs tracking-[0.4em] uppercase mb-5"
+          style={{ color: "oklch(0.62 0.22 355)" }}
+        >
+          ✦ Custom Orders ✦
+        </motion.p>
+
+        {/* Headline */}
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="font-display text-5xl md:text-7xl leading-[0.9] text-white mb-6"
+        >
+          Got a{" "}
+          <span
+            className="italic font-serif"
+            style={{ color: "oklch(0.72 0.22 355)" }}
+          >
+            Pinterest
+          </span>
+          <br />aesthetic in mind?
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="text-white/55 max-w-xl mx-auto text-sm md:text-base leading-relaxed mb-16"
+        >
+          Send us your inspiration — a pin, a screenshot, a rough sketch, or even just a vibe.
+          We'll build it custom for your space and budget.
+        </motion.p>
+
+        {/* Step cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.label}
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 + i * 0.1, duration: 0.5 }}
+              whileHover={{ y: -6, transition: { duration: 0.22 } }}
+              className="relative p-7 text-left rounded-2xl"
+              style={{
+                background: "oklch(0.18 0.015 50 / 0.7)",
+                border: "1px solid oklch(1 0 0 / 0.07)",
+                backdropFilter: "blur(16px)",
+              }}
+            >
+              {/* Step number */}
+              <span
+                className="absolute top-5 right-5 text-[10px] tracking-[0.2em] uppercase font-semibold opacity-40"
+                style={{ color: step.color }}
+              >
+                0{i + 1}
+              </span>
+
+              {/* Icon */}
+              <div
+                className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
+                style={{ background: `${step.color}20`, border: `1px solid ${step.color}40` }}
+              >
+                <step.icon className="w-5 h-5" style={{ color: step.color }} />
+              </div>
+
+              <h3 className="text-white font-serif text-xl mb-2">{step.label}</h3>
+              <p className="text-white/45 text-sm leading-relaxed">{step.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* CTA Button */}
+        <motion.a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.45 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-flex items-center gap-3 px-10 py-5 text-[11px] tracking-[0.28em] uppercase font-semibold text-white rounded-2xl shadow-2xl"
+          style={{
+            background: "linear-gradient(135deg, oklch(0.55 0.22 355) 0%, oklch(0.50 0.22 320) 100%)",
+            boxShadow: "0 0 60px oklch(0.62 0.22 355 / 0.35)",
+          }}
+        >
+          <MessageCircle className="w-4 h-4" />
+          Share Your Pinterest Aesthetic
+        </motion.a>
+
+        <p className="mt-5 text-white/25 text-xs tracking-wider">
+          No idea too big. No budget too small. We make it happen. 🚀
+        </p>
+      </div>
+    </section>
   );
 }

@@ -166,146 +166,120 @@ function PinterestCTA() {
       icon: Pin,
       label: "Share Your Vision",
       desc: "Drop your Pinterest board, a screenshot, or just describe your dream setup.",
-      color: "oklch(0.62 0.22 355)",
     },
     {
       icon: Palette,
       label: "We Design & Build",
       desc: "Our team crafts it from scratch — custom dimensions, colours, and materials.",
-      color: "oklch(0.62 0.20 290)",
     },
     {
       icon: Truck,
       label: "Delivered To You",
       desc: "Your made-to-order piece arrives ready to transform your space instantly.",
-      color: "oklch(0.62 0.18 142)",
     },
   ];
 
   return (
-    <section className="relative overflow-hidden py-28 md:py-40">
-      {/* Animated gradient background */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(135deg, oklch(0.13 0.012 50) 0%, oklch(0.16 0.025 290) 45%, oklch(0.13 0.012 50) 100%)",
-        }}
-      />
-      {/* Decorative blobs */}
-      <div
-        className="pointer-events-none absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-20 blur-[120px]"
-        style={{ background: "oklch(0.62 0.22 355)" }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full opacity-15 blur-[100px]"
-        style={{ background: "oklch(0.62 0.20 290)" }}
-      />
+    <section className="relative py-24 md:py-36 bg-[oklch(0.98_0.005_75)] overflow-hidden">
+      {/* Decorative background elements matching the site's light aesthetic */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-accent/5 blur-[120px]" />
+        <div className="absolute top-[40%] -right-[10%] w-[40%] h-[60%] rounded-full bg-[oklch(0.85_0.05_200)]/20 blur-[120px]" />
+      </div>
 
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 text-center">
-        {/* Eyebrow */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-[10px] md:text-xs tracking-[0.4em] uppercase mb-5"
-          style={{ color: "oklch(0.62 0.22 355)" }}
-        >
-          ✦ Custom Orders ✦
-        </motion.p>
-
-        {/* Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="font-display text-5xl md:text-7xl leading-[0.9] text-white mb-6"
-        >
-          Got a{" "}
-          <span
-            className="italic font-serif"
-            style={{ color: "oklch(0.72 0.22 355)" }}
-          >
-            Pinterest
-          </span>
-          <br />aesthetic in mind?
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-white/55 max-w-xl mx-auto text-sm md:text-base leading-relaxed mb-16"
-        >
-          Send us your inspiration — a pin, a screenshot, a rough sketch, or even just a vibe.
-          We'll build it custom for your space and budget.
-        </motion.p>
-
-        {/* Step cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
-          {steps.map((step, i) => (
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Left Column: Typography & CTA */}
+          <div className="text-left">
             <motion.div
-              key={step.label}
-              initial={{ opacity: 0, y: 36 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.15 + i * 0.1, duration: 0.5 }}
-              whileHover={{ y: -6, transition: { duration: 0.22 } }}
-              className="relative p-7 text-left rounded-2xl"
-              style={{
-                background: "oklch(0.18 0.015 50 / 0.7)",
-                border: "1px solid oklch(1 0 0 / 0.07)",
-                backdropFilter: "blur(16px)",
-              }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/60 border border-foreground/10 text-[10px] tracking-[0.3em] uppercase text-foreground/70 mb-8"
             >
-              {/* Step number */}
-              <span
-                className="absolute top-5 right-5 text-[10px] tracking-[0.2em] uppercase font-semibold opacity-40"
-                style={{ color: step.color }}
-              >
-                0{i + 1}
-              </span>
-
-              {/* Icon */}
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
-                style={{ background: `${step.color}20`, border: `1px solid ${step.color}40` }}
-              >
-                <step.icon className="w-5 h-5" style={{ color: step.color }} />
-              </div>
-
-              <h3 className="text-white font-serif text-xl mb-2">{step.label}</h3>
-              <p className="text-white/45 text-sm leading-relaxed">{step.desc}</p>
+              <Pin className="w-3 h-3 text-accent" />
+              Custom Orders
             </motion.div>
-          ))}
+
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-foreground mb-6"
+            >
+              Got a <br />
+              <span className="italic font-serif text-accent relative inline-block">
+                Pinterest
+                {/* Subtle underline SVG for Pinterest word */}
+                <svg className="absolute -bottom-2 left-0 w-full h-3 text-accent/30" viewBox="0 0 100 20" preserveAspectRatio="none">
+                  <path d="M0 15 Q 50 0 100 15" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+              <br /> aesthetic in mind?
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-foreground/60 text-base md:text-lg leading-relaxed max-w-md mb-10"
+            >
+              Send us your inspiration — a pin, a screenshot, a rough sketch, or even just a vibe. We'll build it custom for your space and budget.
+            </motion.p>
+
+            <motion.a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-3 px-8 py-4 text-xs tracking-[0.2em] uppercase font-semibold text-white bg-foreground rounded-full hover:bg-foreground/90 transition-colors shadow-xl shadow-foreground/10"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Start Your Custom Build
+            </motion.a>
+          </div>
+
+          {/* Right Column: Steps / Process Cards */}
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-transparent blur-3xl -z-10" />
+            
+            <div className="flex flex-col gap-4 relative z-10">
+              {steps.map((step, i) => (
+                <motion.div
+                  key={step.label}
+                  initial={{ opacity: 0, x: 40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.15, type: "spring", stiffness: 100, damping: 20 }}
+                  className="group relative flex gap-6 p-6 md:p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-500"
+                >
+                  <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-[oklch(0.96_0.01_75)] border border-foreground/5 text-foreground group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-500">
+                    <step.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl md:text-2xl text-foreground mb-2">{step.label}</h3>
+                    <p className="text-sm text-foreground/60 leading-relaxed">{step.desc}</p>
+                  </div>
+                  
+                  {/* Subtle step number */}
+                  <div className="absolute top-6 right-8 font-display text-4xl text-foreground/5 select-none pointer-events-none group-hover:text-accent/10 transition-colors duration-500">
+                    0{i + 1}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          
         </div>
-
-        {/* CTA Button */}
-        <motion.a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.45 }}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.97 }}
-          className="inline-flex items-center gap-3 px-10 py-5 text-[11px] tracking-[0.28em] uppercase font-semibold text-white rounded-2xl shadow-2xl"
-          style={{
-            background: "linear-gradient(135deg, oklch(0.55 0.22 355) 0%, oklch(0.50 0.22 320) 100%)",
-            boxShadow: "0 0 60px oklch(0.62 0.22 355 / 0.35)",
-          }}
-        >
-          <MessageCircle className="w-4 h-4" />
-          Share Your Pinterest Aesthetic
-        </motion.a>
-
-        <p className="mt-5 text-white/25 text-xs tracking-wider">
-          No idea too big. No budget too small. We make it happen. 🚀
-        </p>
       </div>
     </section>
   );
